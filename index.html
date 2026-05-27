@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid Mubarak Amna 🌙</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #fdf6ec;
+    --gold: #c9943a;
+    --gold-light: #e8c476;
+    --rose: #d4756b;
+    --rose-light: #f0a89e;
+    --dark: #2a1f14;
+    --text: #3d2b1a;
+    --green: #4a7c59;
+    --green-light: #6fa882;
+  }
+
+  /* FIX: html/body allow scroll, no overflow hidden */
+  html {
+    height: 100%;
+    font-family: 'Crimson Pro', serif;
+  }
+  body {
+    min-height: 100%;
+    font-family: 'Crimson Pro', serif;
+    background: #050310;
+    overflow-x: hidden;
+  }
+
+  /* ======= PAGES ======= */
+  /* FIX: pages are NOT fixed/absolute anymore — they stack in normal flow */
+  /* Only active page shown, others display:none */
+  .page {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    /* FIX: min-height 100vh so short content fills screen */
+    min-height: 100vh;
+    /* FIX: justify-content: flex-start + padding-top so content not clipped on small screens */
+    justify-content: flex-start;
+    padding: 2.5rem 1.5rem 5rem;
+    position: relative;
+    overflow-x: hidden;
+    /* FIX: overflow-y scroll allowed naturally */
+  }
+  .page.active {
+    display: flex;
+  }
+
+  /* ======= BACKGROUNDS ======= */
+  .bg-stars {
+    background: radial-gradient(ellipse at 20% 30%, #1a0f2e 0%, #0d0820 60%, #050310 100%);
+  }
+  .bg-rose {
+    background: radial-gradient(ellipse at 70% 20%, #fff0ee 0%, #fde8e5 40%, #f5d0ca 100%);
+  }
+  .bg-gold {
+    background: radial-gradient(ellipse at 30% 70%, #fdf3dc 0%, #faeabd 50%, #f0d68a 100%);
+  }
+  .bg-green {
+    background: radial-gradient(ellipse at 60% 40%, #edf7f0 0%, #d4edd9 50%, #b8dfc0 100%);
+  }
+  .bg-final {
+    background: radial-gradient(ellipse at 50% 50%, #1a0f2e 0%, #0d0820 70%, #050310 100%);
+  }
+
+  /* ======= STAR PARTICLES ======= */
+  .stars-wrap {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle var(--dur, 3s) ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.4); }
+  }
+
+  /* ======= FLOATING PETALS ======= */
+  .petal {
+    position: fixed;
+    font-size: 1.2rem;
+    animation: fall linear infinite;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 0;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-40px) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.4; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ======= ALL PAGE CONTENT above bg ======= */
+  .page > *:not(.stars-wrap):not(.petal) {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ======= CENTER HELPER — wraps content vertically centered on tall screens ======= */
+  .page-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 7rem);
+    width: 100%;
+    position: relative;
+    z-index: 1;
+    gap: 0.5rem;
+  }
+
+  /* ======= PAGE 1 ======= */
+  #page1 .lock-icon {
+    font-size: 4rem;
+    animation: pulse 2s ease-in-out infinite;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 20px rgba(201,148,58,0.8));
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+  #page1 .tagline {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    color: rgba(255,255,255,0.5);
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  #page1 .surprise-btn {
+    border: 2px solid var(--gold);
+    background: transparent;
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.18em;
+    padding: 0.9rem 2.2rem;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    text-transform: uppercase;
+  }
+  #page1 .surprise-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+    z-index: -1;
+  }
+  #page1 .surprise-btn:hover::before { transform: scaleX(1); }
+  #page1 .surprise-btn:hover { color: var(--dark); }
+  #page1 .main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    color: var(--gold-light);
+    text-align: center;
+    margin-bottom: 0.4rem;
+    text-shadow: 0 0 40px rgba(201,148,58,0.6);
+  }
+  #page1 .sub-title {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    color: rgba(255,255,255,0.7);
+    font-size: 1.2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ======= PAGE 2 ======= */
+  #page2 .eid-moon {
+    font-size: 4.5rem;
+    animation: moonGlow 3s ease-in-out infinite;
+    margin-bottom: 0.8rem;
+  }
+  @keyframes moonGlow {
+    0%, 100% { filter: drop-shadow(0 0 15px rgba(201,148,58,0.5)); }
+    50% { filter: drop-shadow(0 0 35px rgba(201,148,58,0.9)); }
+  }
+  #page2 .eid-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: var(--rose);
+    text-align: center;
+    margin-bottom: 0.3rem;
+  }
+  #page2 .name-line {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  #page2 .msg {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: var(--text);
+    text-align: center;
+    line-height: 1.9;
+    max-width: 520px;
+  }
+  #page2 .divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--rose), transparent);
+    margin: 1rem auto;
+  }
+
+  /* ======= PAGE 3 ======= */
+  #page3 .heart-big {
+    font-size: 3.5rem;
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.15); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.1); }
+    70% { transform: scale(1); }
+  }
+  #page3 .love-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    color: var(--rose);
+    text-align: center;
+    margin: 0.8rem 0;
+  }
+  #page3 .pet-names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    justify-content: center;
+    margin: 1rem 0;
+  }
+  #page3 .pet-tag {
+    background: linear-gradient(135deg, var(--rose), var(--rose-light));
+    color: white;
+    padding: 0.45rem 1.1rem;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    letter-spacing: 0.03em;
+    box-shadow: 0 3px 12px rgba(212,117,107,0.35);
+    animation: tagFloat 3s ease-in-out infinite;
+  }
+  .pet-tag:nth-child(2) { animation-delay: 0.3s; }
+  .pet-tag:nth-child(3) { animation-delay: 0.6s; }
+  .pet-tag:nth-child(4) { animation-delay: 0.9s; }
+  .pet-tag:nth-child(5) { animation-delay: 1.2s; }
+  @keyframes tagFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  #page3 .love-msg {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: var(--text);
+    text-align: center;
+    line-height: 1.9;
+    max-width: 480px;
+    font-style: italic;
+  }
+
+  /* ======= PAGE 4 ======= */
+  #page4 .mosque-icon {
+    font-size: 3.5rem;
+    margin-bottom: 0.8rem;
+    filter: drop-shadow(0 4px 12px rgba(74,124,89,0.4));
+  }
+  #page4 .dua-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+    color: var(--green);
+    text-align: center;
+    margin-bottom: 0.8rem;
+  }
+  #page4 .dua-card {
+    background: white;
+    border-left: 4px solid var(--green);
+    border-radius: 0 12px 12px 0;
+    padding: 1.2rem 1.6rem;
+    max-width: 480px;
+    width: 100%;
+    margin: 0.5rem 0;
+    box-shadow: 0 4px 20px rgba(74,124,89,0.1);
+  }
+  #page4 .dua-card p {
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    color: var(--text);
+    line-height: 1.85;
+    font-style: italic;
+  }
+  #page4 .dua-card .dua-emoji {
+    font-size: 1.4rem;
+    margin-bottom: 0.4rem;
+    display: block;
+  }
+
+  /* ======= PAGE 5 ======= */
+  #page5 .memory-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    color: var(--rose);
+    text-align: center;
+    margin-bottom: 0.4rem;
+  }
+  #page5 .promise-box {
+    background: linear-gradient(135deg, #fff9f0, #fff0ee);
+    border: 1.5px solid var(--rose-light);
+    border-radius: 16px;
+    padding: 1.6rem;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(212,117,107,0.15);
+  }
+  #page5 .promise-box p {
+    font-size: clamp(1rem, 2.5vw, 1.15rem);
+    color: var(--text);
+    line-height: 1.9;
+    font-style: italic;
+    margin-bottom: 1rem;
+  }
+  #page5 .promise-box .sign {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--rose);
+  }
+  #page5 .sparkles {
+    font-size: 1.4rem;
+    margin: 0.3rem 0 0.8rem;
+    letter-spacing: 0.3em;
+    text-align: center;
+  }
+
+  /* ======= PAGE 6 ======= */
+  #page6 .final-moon {
+    font-size: 3.5rem;
+    margin-bottom: 0.8rem;
+    animation: moonGlow 3s ease-in-out infinite;
+  }
+  #page6 .final-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.7rem, 4vw, 2.8rem);
+    color: var(--gold-light);
+    text-align: center;
+    margin-bottom: 0.3rem;
+    text-shadow: 0 0 30px rgba(201,148,58,0.5);
+  }
+  #page6 .final-sub {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    color: rgba(255,255,255,0.6);
+    font-size: 1.05rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  #page6 .audio-card {
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(201,148,58,0.4);
+    border-radius: 20px;
+    padding: 1.8rem 2rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    max-width: 360px;
+    width: 100%;
+  }
+  #page6 .audio-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+  }
+  #page6 audio {
+    width: 100%;
+    border-radius: 50px;
+    accent-color: var(--gold);
+    outline: none;
+  }
+  #page6 .final-msg {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    color: rgba(255,255,255,0.55);
+    font-size: 1rem;
+    text-align: center;
+    margin-top: 1.2rem;
+    max-width: 340px;
+    line-height: 1.8;
+  }
+
+  /* ======= NEXT BUTTON ======= */
+  .next-btn {
+    margin-top: 1.5rem;
+    background: transparent;
+    border: 1.5px solid currentColor;
+    padding: 0.75rem 2rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.18em;
+    cursor: pointer;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s;
+    border-radius: 2px;
+  }
+  .next-btn.dark { color: var(--gold); }
+  .next-btn.dark::before { background: var(--gold); }
+  .next-btn.dark:hover { color: var(--dark); }
+  .next-btn.light { color: var(--rose); }
+  .next-btn.light::before { background: var(--rose); }
+  .next-btn.light:hover { color: white; }
+  .next-btn.green-btn { color: var(--green); }
+  .next-btn.green-btn::before { background: var(--green); }
+  .next-btn.green-btn:hover { color: white; }
+  .next-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+    z-index: -1;
+  }
+  .next-btn:hover::before { transform: scaleX(1); }
+  .next-btn .arrow { margin-left: 0.5rem; transition: transform 0.3s; display: inline-block; }
+  .next-btn:hover .arrow { transform: translateX(5px); }
+
+  /* ======= PAGE INDICATOR ======= */
+  .dots {
+    position: fixed;
+    bottom: 1.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.5rem;
+    z-index: 999;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(150,120,80,0.4);
+    transition: all 0.3s;
+  }
+  .dot.active {
+    background: var(--gold);
+    transform: scale(1.4);
+  }
+
+  /* ======= ENTER ANIMATION ======= */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in {
+    opacity: 0;
+    animation: slideUp 0.65s ease forwards;
+  }
+  .fade-in:nth-child(1) { animation-delay: 0.05s; }
+  .fade-in:nth-child(2) { animation-delay: 0.18s; }
+  .fade-in:nth-child(3) { animation-delay: 0.31s; }
+  .fade-in:nth-child(4) { animation-delay: 0.44s; }
+  .fade-in:nth-child(5) { animation-delay: 0.57s; }
+  .fade-in:nth-child(6) { animation-delay: 0.70s; }
+  .fade-in:nth-child(7) { animation-delay: 0.83s; }
+
+  /* Scroll to top button (for longer pages) */
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<!-- PAGE DOTS -->
+<div class="dots">
+  <div class="dot active" id="dot1"></div>
+  <div class="dot" id="dot2"></div>
+  <div class="dot" id="dot3"></div>
+  <div class="dot" id="dot4"></div>
+  <div class="dot" id="dot5"></div>
+  <div class="dot" id="dot6"></div>
+</div>
+
+<!-- ===== PAGE 1: SURPRISE ===== -->
+<div id="page1" class="page bg-stars active">
+  <div class="stars-wrap" id="starsWrap1"></div>
+  <div class="page-inner">
+    <div class="lock-icon fade-in" style="font-size:4rem; margin-bottom:1rem; filter:drop-shadow(0 0 20px rgba(201,148,58,0.8)); animation: pulse 2s ease-in-out infinite;">🌙</div>
+    <h1 class="main-title fade-in" style="font-family:'Playfair Display',serif; font-size:clamp(2.2rem,6vw,4rem); color:var(--gold-light); text-align:center; margin-bottom:0.4rem; text-shadow:0 0 40px rgba(201,148,58,0.6);">Eid ul Adha</h1>
+    <p class="fade-in" style="font-family:'Crimson Pro',serif; font-style:italic; color:rgba(255,255,255,0.7); font-size:1.2rem; text-align:center; margin-bottom:1.5rem; letter-spacing:0.05em;">Kuch khaas hai tumhare liye...</p>
+    <p class="fade-in" style="font-family:'Crimson Pro',serif; font-style:italic; color:rgba(255,255,255,0.45); font-size:0.95rem; letter-spacing:0.15em; margin-bottom:2.5rem; text-transform:uppercase; text-align:center;">A little surprise for my Amna</p>
+    <button class="surprise-btn fade-in" onclick="goTo(2)" style="border:2px solid var(--gold); background:transparent; color:var(--gold-light); font-family:'Playfair Display',serif; font-size:1.05rem; letter-spacing:0.18em; padding:0.9rem 2.2rem; cursor:pointer; position:relative; overflow:hidden; transition:all 0.4s; text-transform:uppercase;">
+      Click Here To See It ✨
+    </button>
+  </div>
+</div>
+
+<!-- ===== PAGE 2: EID GREETING ===== -->
+<div id="page2" class="page bg-rose">
+  <div class="stars-wrap" id="petalsWrap1"></div>
+  <div class="page-inner">
+    <div class="eid-moon fade-in" style="font-size:4.5rem; margin-bottom:0.8rem;">🌙</div>
+    <h1 class="eid-heading fade-in" style="font-family:'Playfair Display',serif; font-size:clamp(2rem,5vw,3.2rem); color:var(--rose); text-align:center; margin-bottom:0.3rem;">Eid Mubarak</h1>
+    <p class="name-line fade-in" style="font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(1.5rem,4vw,2.5rem); color:var(--gold); text-align:center; margin-bottom:0.8rem;">Meri Amna Bacha</p>
+    <div class="divider fade-in" style="width:80px; height:2px; background:linear-gradient(90deg,transparent,var(--rose),transparent); margin:0.5rem auto 1rem;"></div>
+    <p class="msg fade-in" style="font-size:clamp(1rem,2.5vw,1.2rem); color:var(--text); text-align:center; line-height:1.9; max-width:500px;">
+      Yeh Eid ul Adha tumhare liye bahut khaas hogi —<br>
+      kyunke is baar meri duaon mein sirf tumhara naam hai.<br>
+      Har qurbani ki khushbu mein tumhari yaad basi hai,<br>
+      har takbeer mein tumhare liye dua hai, meri jaan.
+    </p>
+    <button class="next-btn light fade-in" onclick="goTo(3)">Aage Chalein <span class="arrow">→</span></button>
+  </div>
+</div>
+
+<!-- ===== PAGE 3: LOVE / PET NAMES ===== -->
+<div id="page3" class="page bg-gold">
+  <div class="stars-wrap" id="petalsWrap2"></div>
+  <div class="page-inner">
+    <div class="heart-big fade-in" style="font-size:3.5rem;">❤️</div>
+    <h2 class="love-heading fade-in" style="font-family:'Playfair Display',serif; font-size:clamp(1.6rem,4vw,2.8rem); color:var(--rose); text-align:center; margin:0.8rem 0;">Tum Meri Ho, Amna</h2>
+    <div class="pet-names fade-in" style="display:flex; flex-wrap:wrap; gap:0.7rem; justify-content:center; margin:0.8rem 0;">
+      <span class="pet-tag">Meri Bacha 🌸</span>
+      <span class="pet-tag">Mli Ladii 💛</span>
+      <span class="pet-tag">Mla Bacha 🌙</span>
+      <span class="pet-tag">Mli Bagam 👑</span>
+      <span class="pet-tag">Mli Amo 💕</span>
+    </div>
+    <p class="love-msg fade-in" style="font-size:clamp(1rem,2.5vw,1.2rem); color:var(--text); text-align:center; line-height:1.9; max-width:460px; font-style:italic;">
+      In saari namon mein ek hi baat hai —<br>
+      ke tum sirf meri ho.<br>
+      Meri har khushi, meri har dua,<br>
+      mera dil... sab tumhara hai.
+    </p>
+    <button class="next-btn dark fade-in" onclick="goTo(4)">Aur Kuch Hai <span class="arrow">→</span></button>
+  </div>
+</div>
+
+<!-- ===== PAGE 4: DUA ===== -->
+<div id="page4" class="page bg-green">
+  <div class="page-inner">
+    <div class="mosque-icon fade-in" style="font-size:3.5rem; margin-bottom:0.8rem;">🕌</div>
+    <h2 class="dua-heading fade-in" style="font-family:'Playfair Display',serif; font-size:clamp(1.6rem,4vw,2.5rem); color:var(--green); text-align:center; margin-bottom:1rem;">Tumhare Liye Dua</h2>
+    <div class="dua-card fade-in" style="background:white; border-left:4px solid var(--green); border-radius:0 12px 12px 0; padding:1.2rem 1.6rem; max-width:480px; width:100%; margin:0.4rem 0; box-shadow:0 4px 20px rgba(74,124,89,0.12);">
+      <span style="font-size:1.4rem; margin-bottom:0.4rem; display:block;">🤲</span>
+      <p style="font-size:clamp(0.95rem,2vw,1.1rem); color:var(--text); line-height:1.85; font-style:italic;">Ya Allah, meri Amna ko hamesha khush rakhe,<br>
+      uski zindagi mein khushiyan bhar de,<br>
+      har takleef se dur rakhe,<br>
+      aur uske dil ko sukoon de. Ameen.</p>
+    </div>
+    <div class="dua-card fade-in" style="background:white; border-left:4px solid var(--rose); border-radius:0 12px 12px 0; padding:1.2rem 1.6rem; max-width:480px; width:100%; margin:0.4rem 0; box-shadow:0 4px 20px rgba(212,117,107,0.12);">
+      <span style="font-size:1.4rem; margin-bottom:0.4rem; display:block;">✨</span>
+      <p style="font-size:clamp(0.95rem,2vw,1.1rem); color:var(--text); line-height:1.85; font-style:italic;">Yeh qurbani ka din tum par,<br>
+      tumhare ghar par, tumhari family par<br>
+      Allah ki rehmat barsa de.<br>
+      Tum hamesha muskurati raho, meri jaan.</p>
+    </div>
+    <button class="next-btn green-btn fade-in" onclick="goTo(5)">Ek Wada Hai <span class="arrow">→</span></button>
+  </div>
+</div>
+
+<!-- ===== PAGE 5: PROMISE ===== -->
+<div id="page5" class="page bg-rose">
+  <div class="stars-wrap" id="petalsWrap3"></div>
+  <div class="page-inner">
+    <h2 class="fade-in" style="font-family:'Playfair Display',serif; font-size:clamp(1.6rem,4vw,2.8rem); color:var(--rose); text-align:center; margin-bottom:0.3rem;">Mera Wada, Meri Amna</h2>
+    <p class="fade-in" style="font-size:1.4rem; margin:0.3rem 0 0.8rem; letter-spacing:0.3em; text-align:center;">🌸 ✨ 🌸</p>
+    <div class="promise-box fade-in" style="background:linear-gradient(135deg,#fff9f0,#fff0ee); border:1.5px solid var(--rose-light); border-radius:16px; padding:1.6rem; max-width:480px; width:100%; text-align:center; box-shadow:0 8px 30px rgba(212,117,107,0.15);">
+      <p style="font-size:clamp(1rem,2.5vw,1.15rem); color:var(--text); line-height:1.9; font-style:italic; margin-bottom:1rem;">
+        Jab bhi tum thako, main tumhare liye hoon.<br>
+        Jab bhi tum roo, meri baahein tumhare liye khuli hain.<br>
+        Har Eid, har khushi, har gham —<br>
+        main hamesha tumhare saath hoon,<br>
+        meri mli ladii, meri mli amo.
+      </p>
+      <p style="font-size:clamp(1rem,2.5vw,1.15rem); color:var(--text); line-height:1.9; font-style:italic; margin-bottom:1rem;">
+        Yeh Eid ek yaad bane, ek promise bane —<br>
+        ke tum meri duniya ho,<br>
+        aur main tumhara hamesha rahonga. 🌙
+      </p>
+      <div style="font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--rose);">— Tumhara Apna 💕</div>
+    </div>
+    <button class="next-btn light fade-in" onclick="goTo(6)">Last Surprise <span class="arrow">→</span></button>
+  </div>
+</div>
+
+<!-- ===== PAGE 6: AUDIO FINAL ===== -->
+<div id="page6" class="page bg-final">
+  <div class="stars-wrap" id="starsWrap2"></div>
+  <div class="page-inner">
+    <div class="fade-in" style="font-size:3.5rem; margin-bottom:0.8rem; animation:moonGlow 3s ease-in-out infinite;">🌙</div>
+    <h1 class="fade-in" style="font-family:'Playfair Display',serif; font-size:clamp(1.7rem,4vw,2.8rem); color:var(--gold-light); text-align:center; margin-bottom:0.3rem; text-shadow:0 0 30px rgba(201,148,58,0.5);">Eid Mubarak, Meri Amna</h1>
+    <p class="fade-in" style="font-family:'Crimson Pro',serif; font-style:italic; color:rgba(255,255,255,0.6); font-size:1.05rem; text-align:center; margin-bottom:1.5rem;">Yeh cheez sirf tumhare liye hai...</p>
+    <div class="audio-card fade-in" style="background:rgba(255,255,255,0.07); border:1.5px solid rgba(201,148,58,0.4); border-radius:20px; padding:1.8rem 2rem; text-align:center; max-width:360px; width:100%;">
+      <div style="font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--gold-light); margin-bottom:1rem; letter-spacing:0.05em;">🎵 Play Now</div>
+      <audio controls style="width:100%; accent-color:var(--gold);">
+        <source src="1.ass" type="audio/mpeg">
+        Aapka browser audio support nahi karta.
+      </audio>
+    </div>
+    <p class="fade-in" style="font-family:'Crimson Pro',serif; font-style:italic; color:rgba(255,255,255,0.55); font-size:1rem; text-align:center; margin-top:1.2rem; max-width:340px; line-height:1.8;">
+      Yeh dil ki awaaz hai, meri mla bacha —<br>
+      tumhare naam ki, tumhari khushiyon ki.<br>
+      Eid Mubarak 🌸
+    </p>
+  </div>
+</div>
+
+<script>
+  let current = 1;
+
+  function goTo(n) {
+    // Hide current
+    const prev = document.getElementById('page' + current);
+    prev.classList.remove('active');
+    document.getElementById('dot' + current).classList.remove('active');
+
+    // Show next
+    current = n;
+    const next = document.getElementById('page' + current);
+    next.classList.add('active');
+    document.getElementById('dot' + current).classList.add('active');
+
+    // Scroll to top of page
+    window.scrollTo({ top: 0, behavior: 'instant' });
+
+    // Re-trigger fade-in animations
+    const items = next.querySelectorAll('.fade-in');
+    items.forEach(el => {
+      el.style.animation = 'none';
+      void el.offsetWidth; // force reflow
+      el.style.animation = '';
+    });
+  }
+
+  // Stars for dark pages
+  function makeStars(wrapperId, count) {
+    const wrap = document.getElementById(wrapperId);
+    if (!wrap) return;
+    for (let i = 0; i < count; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 3 + 1;
+      s.style.cssText = `
+        width:${size}px; height:${size}px;
+        top:${Math.random()*100}%;
+        left:${Math.random()*100}%;
+        --dur:${Math.random()*3+2}s;
+        animation-delay:${Math.random()*4}s;
+      `;
+      wrap.appendChild(s);
+    }
+  }
+
+  // Petals for light pages
+  function makePetals(wrapperId, count) {
+    const wrap = document.getElementById(wrapperId);
+    if (!wrap) return;
+    const icons = ['🌸','🌹','✿','❀','🌺'];
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.textContent = icons[Math.floor(Math.random()*icons.length)];
+      p.style.cssText = `
+        left:${Math.random()*100}%;
+        animation-duration:${Math.random()*6+8}s;
+        animation-delay:${Math.random()*8}s;
+        font-size:${Math.random()*0.8+0.8}rem;
+      `;
+      wrap.appendChild(p);
+    }
+  }
+
+  makeStars('starsWrap1', 80);
+  makeStars('starsWrap2', 80);
+  makePetals('petalsWrap1', 15);
+  makePetals('petalsWrap2', 12);
+  makePetals('petalsWrap3', 15);
+</script>
+
+<style>
+  /* Extra pulse keyframe (inline override) */
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+  .eid-moon { animation: moonGlow 3s ease-in-out infinite; }
+  .heart-big { animation: heartbeat 1.5s ease-in-out infinite; }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.15); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.1); }
+    70% { transform: scale(1); }
+  }
+</style>
+</body>
+</html>
